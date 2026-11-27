@@ -1,0 +1,9 @@
+[settings]
+lockfile = true
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+disable_backends = ["asdf", "vfox"]
+
+[tools]
+gitleaks = "8.30.1"
+prek = "0.5.7"
+python = "3.14.0"
