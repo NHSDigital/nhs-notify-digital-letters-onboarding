@@ -1,0 +1,17 @@
+repos:
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+        exclude: '^schema\.yaml$'
+      - id: check-added-large-files
+      - id: check-symlinks
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        exclude: '^(schema\.yaml|example\.json)$'
+      - id: forbid-new-submodules
+      - id: mixed-line-ending
+  - repo: https://github.com/NHSDigital/nhs-notify-shared-modules
+    rev: 6.1.0
+    hooks:
+      - id: scan-secrets
+        args: [check=staged-changes]
