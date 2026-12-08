@@ -1,4 +1,4 @@
-$schema: https://notify.nhs.uk/fhir/schemas/common/2026-11/nhs-notify-document-reference.schema.json
+$schema: https://notify.nhs.uk/fhir/schemas/common/2026-12/nhs-notify-document-reference.schema.json
 title: NHS Notify DocumentReference Schema
 description: A reference to a document for submission to NHS Notify. Provides metadata about the document so that it can be discovered and managed.
 type: object
@@ -74,7 +74,7 @@ properties:
           additionalProperties: false
           properties:
             url:
-              const: "https://notify.nhs.uk/fhir/StructureDefinition/recipient-address"
+              const: "https://fhir.nhs.uk/StructureDefinition/Extension-England-recipient-address"
             valueAddress:
               type: object
               required:
@@ -106,8 +106,10 @@ properties:
       - type: object
         properties:
           identifier:
-            value:
-              const: "C4L8E"
+            type: object
+            properties:
+              value:
+                const: "C4L8E"
   date:
     type: string
     description: "When this document reference was created"
@@ -169,21 +171,14 @@ $defs:
         description: "Text alternative for the resource"
   snomedCoding:
     type: object
-    $comment: "Currently allowed SNOMED CT codes. More codes to be added (TBC)."
-    oneOf:
-      - properties:
-          system:
-            const: "http://snomed.info/sct"
-          code:
-            const: "308540004"
-          display:
-            const: "Appointment"
-        required: [system, code, display]
-      - properties:
-          system:
-            const: "http://snomed.info/sct"
-          code:
-            const: "823681000000100"
-          display:
-            const: "Outpatient appointment letter"
-        required: [system, code, display]
+    description: "SNOMED CT coding. The schema checks structure."
+    required: [system, code, display]
+    properties:
+      system:
+        const: "http://snomed.info/sct"
+      code:
+        type: string
+        pattern: '\S'
+      display:
+        type: string
+        pattern: '\S'

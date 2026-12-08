@@ -7,7 +7,7 @@
     "coding": [
       {
         "system": "http://snomed.info/sct",
-        "code": "308540004",
+        "code": "749001000000101",
         "display": "Appointment"
       }
     ]
@@ -19,7 +19,7 @@
     },
     "extension": [
       {
-        "url": "https://notify.nhs.uk/fhir/StructureDefinition/recipient-address",
+        "url": "https://fhir.nhs.uk/StructureDefinition/Extension-England-recipient-address",
         "valueAddress": {
           "line": [
             "5th Floor",
