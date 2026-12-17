@@ -3,7 +3,14 @@
 
 # Notify default owners
 *                             @NHSDigital/nhs-notify
+
 /.github/                     @NHSDigital/nhs-notify-admins
+*.code-workspace              @NHSDigital/nhs-notify-admins
+/infrastructure/terraform/    @NHSDigital/nhs-notify-platform
+
+# Gitleaks files owned by platform
+.gitleaksignore                @NHSDigital/nhs-notify-platform
+/scripts/config/gitleaks.toml  @NHSDigital/nhs-notify-platform
 
 # Codeowners must be final check
 /.github/CODEOWNERS           @NHSDigital/nhs-notify-code-owners
